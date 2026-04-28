@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God Prediction — Ultimate Wingo Oracle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="orb orb4"></div>
+</div>
+
+<!-- Top Header -->
+<header class="top-header">
+    <div class="header-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="url(#godGrad)" stroke-width="2"/>
+            <path d="M12 2 L14.5 9 L22 9 L16 14 L18.5 21 L12 17 L5.5 21 L8 14 L2 9 L9.5 9 Z" fill="url(#godGrad)" opacity="0.85"/>
+            <defs>
+                <linearGradient id="godGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#f59e0b"/>
+                    <stop offset="0.5" stop-color="#ef4444"/>
+                    <stop offset="1" stop-color="#a855f7"/>
+                </linearGradient>
+            </defs>
+        </svg>
+        <span class="header-title">GOD <strong>PREDICTION</strong></span>
+    </div>
+    <div class="header-center">
+        <div class="global-issue" id="global-issue">Connecting...</div>
+        <div class="global-timer" id="global-timer">01:00</div>
+    </div>
+    <div class="header-right">
+        <div class="live-pill" id="live-pill">
+            <span class="live-dot"></span> OFFLINE
+        </div>
+    </div>
+</header>
+
+<!-- Tab Navigation -->
+<nav class="main-tabs">
+    <button class="main-tab active" id="tab-dashboard" onclick="switchMainTab('dashboard')">📡 Dashboard</button>
+    <button class="main-tab" id="tab-records" onclick="switchMainTab('records')">📜 Records Table</button>
+</nav>
+
+<!-- 3-Panel Layout -->
+<div class="panels" id="view-dashboard">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PANEL 1: Result Predictor (Expert Mode)     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="panel panel-left" id="panel-left">
+        <div class="panel-header">
+            <div class="panel-badge badge-blue">ENGINE A</div>
+            <div class="panel-title">
+                <span>⚡</span> Expert Predictor
+            </div>
+            <div class="panel-subtitle">Streak · Momentum · Gap Analysis</div>
+        </div>
+
+        <div class="panel-body">
+            <!-- Prediction Output -->
+            <div class="pred-card">
+                <div class="pred-card-label">Next Round Prediction</div>
+                <div class="pred-row" id="p1-pred-row">
+                    <div class="pred-box color-box" id="p1-color">--</div>
+                    <div class="pred-box size-box" id="p1-size">--</div>
+                    <div class="pred-box num-box" id="p1-nums">--</div>
+                </div>
+                <div class="conf-bar-wrap">
+                    <div class="conf-bar" id="p1-conf-bar" style="width:0%"></div>
+                </div>
+                <div class="conf-text" id="p1-conf-text">Confidence: --%</div>
+            </div>
+
+            <!-- Reason -->
+            <div class="reason-box" id="p1-reason">
+                <span class="reason-icon">💡</span>
+                <span id="p1-reason-text">Analyzing live data...</span>
+            </div>
+
+            <!-- Score -->
+            <div class="mini-scores">
+                <div class="ms-item">
+                    <div class="ms-val" id="p1-wins">0</div>
+                    <div class="ms-lbl">✅ Wins</div>
+                </div>
+                <div class="ms-item">
+                    <div class="ms-val" id="p1-losses">0</div>
+                    <div class="ms-lbl">❌ Loss</div>
+                </div>
+                <div class="ms-item">
+                    <div class="ms-val accent-gold" id="p1-rate">0%</div>
+                    <div class="ms-lbl">🎯 Rate</div>
+                </div>
+            </div>
+
+            <!-- Pattern Insights -->
+            <div class="insight-block">
+                <div class="ib-title">📊 Pattern Insights (Last 20)</div>
+                <div class="ib-bars">
+                    <div class="ib-row">
+                        <span class="ib-lbl">Red</span>
+                        <div class="ib-bar-wrap"><div class="ib-bar ib-red" id="p1-bar-red"></div></div>
+                        <span class="ib-pct" id="p1-pct-red">0%</span>
+                    </div>
+                    <div class="ib-row">
+                        <span class="ib-lbl">Green</span>
+                        <div class="ib-bar-wrap"><div class="ib-bar ib-green" id="p1-bar-green"></div></div>
+                        <span class="ib-pct" id="p1-pct-green">0%</span>
+                    </div>
+                    <div class="ib-row">
+                        <span class="ib-lbl">Big</span>
+                        <div class="ib-bar-wrap"><div class="ib-bar ib-big" id="p1-bar-big"></div></div>
+                        <span class="ib-pct" id="p1-pct-big">0%</span>
+                    </div>
+                    <div class="ib-row">
+                        <span class="ib-lbl">Small</span>
+                        <div class="ib-bar-wrap"><div class="ib-bar ib-small" id="p1-bar-small"></div></div>
+                        <span class="ib-pct" id="p1-pct-small">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History chips -->
+            <div class="history-mini">
+                <div class="hm-title">📋 Recent</div>
+                <div class="hm-scroll" id="p1-history"></div>
+            </div>
+        </div>
+
+        <div class="panel-footer">
+            <div class="last-comp" id="p1-last-comp" style="display:none;">
+                <span class="lc-label">Last Result:</span>
+                <span id="p1-last-verdict"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PANEL 2: Advanced AI Predictor              -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="panel panel-mid" id="panel-mid">
+        <div class="panel-header">
+            <div class="panel-badge badge-purple">ENGINE B</div>
+            <div class="panel-title">
+                <span>🤖</span> AI Predictor
+            </div>
+            <div class="panel-subtitle">Freq · Alternation · Due Numbers</div>
+        </div>
+
+        <div class="panel-body">
+            <div class="pred-card">
+                <div class="pred-card-label">Next Round Prediction</div>
+                <div class="pred-row" id="p2-pred-row">
+                    <div class="pred-box color-box" id="p2-color">--</div>
+                    <div class="pred-box size-box" id="p2-size">--</div>
+                    <div class="pred-box num-box" id="p2-nums">--</div>
+                </div>
+                <div class="conf-bar-wrap">
+                    <div class="conf-bar" id="p2-conf-bar" style="width:0%"></div>
+                </div>
+                <div class="conf-text" id="p2-conf-text">Confidence: --%</div>
+            </div>
+
+            <div class="reason-box" id="p2-reason">
+                <span class="reason-icon">💡</span>
+                <span id="p2-reason-text">Analyzing live data...</span>
+            </div>
+
+            <div class="mini-scores">
+                <div class="ms-item">
+                    <div class="ms-val" id="p2-wins">0</div>
+                    <div class="ms-lbl">✅ Wins</div>
+                </div>
+                <div class="ms-item">
+                    <div class="ms-val" id="p2-losses">0</div>
+                    <div class="ms-lbl">❌ Loss</div>
+                </div>
+                <div class="ms-item">
+                    <div class="ms-val accent-gold" id="p2-rate">0%</div>
+                    <div class="ms-lbl">🎯 Rate</div>
+                </div>
+            </div>
+
+            <div class="insight-block">
+                <div class="ib-title">📊 Pattern Insights (Last 20)</div>
+                <div class="ib-bars">
+                    <div class="ib-row">
+                        <span class="ib-lbl">Red</span>
+                        <div class="ib-bar-wrap"><div class="ib-bar ib-red" id="p2-bar-red"></div></div>
+                        <span class="ib-pct" id="p2-pct-red">0%</span>
+                    </div>
+                    <div class="ib-row">
+                        <span class="ib-lbl">Green</span>
+                        <div class="ib-bar-wrap"><div class="ib-bar ib-green" id="p2-bar-green"></div></div>
+                        <span class="ib-pct" id="p2-pct-green">0%</span>
+                    </div>
+                    <div class="ib-row">
+                        <span class="ib-lbl">Big</span>
+                        <div class="ib-bar-wrap"><div class="ib-bar ib-big" id="p2-bar-big"></div></div>
+                        <span class="ib-pct" id="p2-pct-big">0%</span>
+                    </div>
+                    <div class="ib-row">
+                        <span class="ib-lbl">Small</span>
+                        <div class="ib-bar-wrap"><div class="ib-bar ib-small" id="p2-bar-small"></div></div>
+                        <span class="ib-pct" id="p2-pct-small">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-mini">
+                <div class="hm-title">📋 Recent</div>
+                <div class="hm-scroll" id="p2-history"></div>
+            </div>
+        </div>
+
+        <div class="panel-footer">
+            <div class="last-comp" id="p2-last-comp" style="display:none;">
+                <span class="lc-label">Last Result:</span>
+                <span id="p2-last-verdict"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PANEL 3: GOD PREDICTION (Final Oracle)      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="panel panel-god" id="panel-god">
+        <div class="god-glow"></div>
+        <div class="panel-header">
+            <div class="panel-badge badge-gold">⚡ GOD MODE</div>
+            <div class="panel-title god-title">
+                <span>🌟</span> Final Oracle
+            </div>
+            <div class="panel-subtitle">Consensus of Both Engines</div>
+        </div>
+
+        <div class="panel-body">
+            <!-- Big GOD Prediction -->
+            <div class="god-pred-card">
+                <div class="god-crown">👑</div>
+                <div class="god-card-label">ULTIMATE PREDICTION</div>
+                <div class="god-pred-color" id="god-color">--</div>
+                <div class="god-pred-row">
+                    <div class="god-pred-pill size-pill" id="god-size">--</div>
+                    <div class="god-pred-pill num-pill" id="god-nums">--</div>
+                </div>
+                <div class="god-conf-wrap">
+                    <div class="god-conf-bar" id="god-conf-bar" style="width:0%"></div>
+                </div>
+                <div class="god-conf-text" id="god-conf-text">GOD Confidence: --%</div>
+            </div>
+
+            <!-- Agreement Status -->
+            <div class="agree-box" id="agree-box">
+                <div class="agree-icon" id="agree-icon">🤝</div>
+                <div class="agree-text" id="agree-text">Waiting for both engines...</div>
+            </div>
+
+            <!-- God's Reasoning -->
+            <div class="god-reason-box">
+                <div class="gr-title">🧬 Oracle Reasoning</div>
+                <div class="gr-text" id="god-reason">Combining analysis from Engine A and Engine B...</div>
+            </div>
+
+            <!-- God Score -->
+            <div class="god-scores">
+                <div class="gs-item">
+                    <div class="gs-val" id="god-wins">0</div>
+                    <div class="gs-lbl">✅ Wins</div>
+                </div>
+                <div class="gs-item">
+                    <div class="gs-val" id="god-losses">0</div>
+                    <div class="gs-lbl">❌ Loss</div>
+                </div>
+                <div class="gs-item">
+                    <div class="gs-val gold-glow" id="god-rate">0%</div>
+                    <div class="gs-lbl">🎯 Rate</div>
+                </div>
+            </div>
+
+            <!-- Engine Comparison -->
+            <div class="engine-compare">
+                <div class="ec-title">⚖️ Engine Agreement</div>
+                <div class="ec-grid">
+                    <div class="ec-row">
+                        <span class="ec-lbl">Color</span>
+                        <span class="ec-val" id="ec-color">--</span>
+                    </div>
+                    <div class="ec-row">
+                        <span class="ec-lbl">Size</span>
+                        <span class="ec-val" id="ec-size">--</span>
+                    </div>
+                    <div class="ec-row">
+                        <span class="ec-lbl">Numbers</span>
+                        <span class="ec-val" id="ec-nums">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- God Last Result -->
+            <div class="god-footer-result" id="god-last-comp" style="display:none;">
+                <div class="glr-label">Last Oracle Result</div>
+                <div class="glr-verdict" id="god-last-verdict"></div>
+            </div>
+        </div>
+    </div>
+
+</div><!-- end panels -->
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- RECORDS VIEW                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div id="view-records" class="records-view" style="display:none;">
+
+    <!-- Sub-tabs for engine filter -->
+    <div class="rec-sub-tabs">
+        <button class="rec-sub-tab active" id="rtab-all" onclick="switchRecTab('all')">🌟 All Engines</button>
+        <button class="rec-sub-tab" id="rtab-p1" onclick="switchRecTab('p1')">⚡ Engine A</button>
+        <button class="rec-sub-tab" id="rtab-p2" onclick="switchRecTab('p2')">🤖 Engine B</button>
+        <button class="rec-sub-tab" id="rtab-god" onclick="switchRecTab('god')">👑 God Oracle</button>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="rec-stats-bar">
+        <div class="rec-stat-item">
+            <span class="rec-stat-val" id="rec-total">0</span>
+            <span class="rec-stat-lbl">Rounds</span>
+        </div>
+        <div class="rec-stat-item">
+            <span class="rec-stat-val verdict-win" id="rec-wins">0</span>
+            <span class="rec-stat-lbl">Wins</span>
+        </div>
+        <div class="rec-stat-item">
+            <span class="rec-stat-val verdict-loss" id="rec-losses">0</span>
+            <span class="rec-stat-lbl">Losses</span>
+        </div>
+        <div class="rec-stat-item">
+            <span class="rec-stat-val accent-gold" id="rec-rate">0%</span>
+            <span class="rec-stat-lbl">Win Rate</span>
+        </div>
+        <button class="rec-clear-btn" onclick="clearAllRecords()">🗑 Clear</button>
+    </div>
+
+    <!-- Table -->
+    <div class="rec-table-wrap">
+        <table class="rec-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Issue</th>
+                    <th>Engine</th>
+                    <th>Pred Color</th>
+                    <th>Pred Size</th>
+                    <th>Pred Nums</th>
+                    <th>Actual Color</th>
+                    <th>Actual Size</th>
+                    <th>Actual Num</th>
+                    <th>Color Result <br><span id="col-rate-color" class="accent-gold"></span></th>
+                    <th>Size Result <br><span id="col-rate-size" class="accent-gold"></span></th>
+                    <th>Num Result <br><span id="col-rate-num" class="accent-gold"></span></th>
+                </tr>
+            </thead>
+            <tbody id="rec-tbody"></tbody>
+        </table>
+        <div class="rec-empty" id="rec-empty">No records yet. Predictions will appear here after each round.</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
